@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>TV Deneme</title>
+<meta name="viewport" content="width=device-width">
+<!-- Eski TV tarayıcılarında da çalışsın diye yalnızca ES5 ve basit CSS kullanıldı. -->
+<style>
+html, body { margin: 0; height: 100%; background: #10202b; color: #f3efe4; font-family: Arial, Helvetica, sans-serif; overflow: hidden; }
+#ust { position: absolute; left: 5%; top: 6%; }
+h1 { margin: 0; font-size: 44px; font-weight: bold; }
+#ust p { margin: 10px 0 0; font-size: 24px; color: #a9bcc4; }
+#saat { position: absolute; right: 5%; top: 6%; font-size: 56px; font-weight: bold; }
+#alan { position: absolute; left: 5%; right: 5%; top: 26%; bottom: 26%; background: #1a3240; }
+#kare { position: absolute; left: 0; top: 0; width: 70px; height: 70px; background: #f2b134; }
+#alt { position: absolute; left: 5%; right: 5%; bottom: 5%; font-size: 22px; line-height: 1.5; color: #a9bcc4; }
+#tus { font-size: 30px; color: #f3efe4; }
+#bilgi { word-wrap: break-word; font-size: 18px; }
+</style>
+</head>
+<body>
+<div id="ust">
+  <h1>Programın TV'de çalışıyor</h1>
+  <p>Ok tuşlarıyla kareyi oynat, OK ile rengini değiştir.</p>
+</div>
+<div id="saat"></div>
+<div id="alan"><div id="kare"></div></div>
+<div id="alt">
+  <div id="tus">Henüz tuşa basılmadı</div>
+  <div id="bilgi"></div>
+</div>
+<script>
+(function () {
+  var alan = document.getElementById('alan');
+  var kare = document.getElementById('kare');
+  var tus = document.getElementById('tus');
+  var renkler = ['#f2b134', '#e4572e', '#4fb286', '#6fa8dc'];
+  var sonTuslar = [];
+  var renk = 0, x = 0, y = 0, ADIM = 50, BOY = 70;
+  // Sol, yukarı, sağ, aşağı, OK
+  var SOL = 37, YUKARI = 38, SAG = 39, ASAGI = 40, TAMAM = 13;
+
+  function ikiHane(n) { return n < 10 ? '0' + n : '' + n; }
+
+  function saatiYaz() {
+    var d = new Date();
+    document.getElementById('saat').innerHTML = ikiHane(d.getHours()) + ':' + ikiHane(d.getMinutes()) + ':' + ikiHane(d.getSeconds());
+  }
+
+  function rengiDegistir() {
+    renk = (renk + 1) % renkler.length;
+    kare.style.background = renkler[renk];
+  }
+
+  function yerlestir() {
+    x = Math.max(0, Math.min(alan.offsetWidth - BOY, x));
+    y = Math.max(0, Math.min(alan.offsetHeight - BOY, y));
+    kare.style.left = x + 'px';
+    kare.style.top = y + 'px';
+  }
+
+  document.addEventListener('keydown', function (e) {
+    var k = e.keyCode || e.which;
+    if (k === SOL) { x -= ADIM; }
+    else if (k === SAG) { x += ADIM; }
+    else if (k === YUKARI) { y -= ADIM; }
+    else if (k === ASAGI) { y += ADIM; }
+    else if (k === TAMAM) { rengiDegistir(); }
+    if ((k >= SOL && k <= ASAGI) || k === TAMAM) { e.preventDefault(); }
+    yerlestir();
+    sonTuslar.push(k);
+    if (sonTuslar.length > 12) { sonTuslar.shift(); }
+    tus.innerHTML = 'Basılan tuşlar: ' + sonTuslar.join(', ');
+  }, false);
+
+  // Tuşlar yerine ekranda imleç çıkan TV'lerde tıklama da çalışsın.
+  alan.addEventListener('click', function (e) {
+    var kutu = alan.getBoundingClientRect();
+    x = e.clientX - kutu.left - BOY / 2;
+    y = e.clientY - kutu.top - BOY / 2;
+    rengiDegistir();
+    yerlestir();
+  }, false);
+
+  var ekran = window.innerWidth + 'x' + window.innerHeight;
+  document.getElementById('bilgi').appendChild(document.createTextNode('Ekran: ' + ekran + ' | ' + navigator.userAgent));
+
+  saatiYaz();
+  setInterval(saatiYaz, 1000);
+  window.addEventListener('resize', yerlestir, false);
+})();
+</script>
+</body>
+</html>
