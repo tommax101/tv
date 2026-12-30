@@ -1,0 +1,127 @@
+/* Eski TV tarayıcısı (Chromium 53) için: grid, gap, min()/max() yok. */
+
+@font-face { font-family: "Alegreya Sans"; font-weight: 500; src: url(yazitipi/orta-ek.woff2) format("woff2"); unicode-range: U+0100-02FF, U+1E00-1EFF, U+20A0-20CF; }
+@font-face { font-family: "Alegreya Sans"; font-weight: 500; src: url(yazitipi/orta.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F; }
+@font-face { font-family: "Alegreya Sans"; font-weight: 800; src: url(yazitipi/kalin-ek.woff2) format("woff2"); unicode-range: U+0100-02FF, U+1E00-1EFF, U+20A0-20CF; }
+@font-face { font-family: "Alegreya Sans"; font-weight: 800; src: url(yazitipi/kalin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F; }
+
+:root {
+  --cay-koyu: #0c2a1e;
+  --keten: #fbf6e9;
+  --keten-soluk: #b9cdbf;
+  --kesan: #a51d33;
+  --kuymak: #ffc845;
+}
+
+html, body { margin: 0; height: 100%; background: #08180f; overflow: hidden; }
+ul { margin: 0; padding: 0; list-style: none; }
+
+/* Her şey 1280x720'ye göre yerleşir; uygulama.js ekrana göre büyütür. */
+#sahne {
+  position: absolute; left: 0; top: 0; width: 1280px; height: 720px;
+  transform-origin: 0 0; overflow: hidden;
+  color: var(--keten);
+  font-family: "Alegreya Sans", Arial, sans-serif; font-weight: 500;
+  font-feature-settings: "lnum", "tnum";
+}
+
+/* Gökyüzü içinde bulunulan vakte göre değişir */
+#gok, #manzara, #golge { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; }
+#gok { background: linear-gradient(#081029, #1c3157 45%); }
+.v0 #gok { background: linear-gradient(#1d1f4d, #6a4a78 24%, #e08a6d 44%); }
+.v1 #gok { background: linear-gradient(#1f6596, #5fa3c0 30%, #cfe3dc 46%); }
+.v2 #gok { background: linear-gradient(#14598f, #3f8fba 30%, #a9d3da 46%); }
+.v3 #gok { background: linear-gradient(#2a5c86, #7f9aa0 28%, #f0c27c 44%); }
+.v4 #gok { background: linear-gradient(#241a45, #7d2f5a 24%, #e2674a 44%); }
+#golge { background: rgba(6, 14, 38, .52); }
+.v0 #golge, .v4 #golge { background: rgba(28, 12, 42, .30); }
+.v1 #golge, .v2 #golge, .v3 #golge { background: none; }
+
+#gunes, #ay, #yildizlar { display: none; position: absolute; }
+#gunes { width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; background: #ffe39a; box-shadow: 0 0 60px 22px rgba(255, 220, 130, .45); }
+.v1 #gunes, .v2 #gunes, .v3 #gunes { display: block; }
+#ay { left: 930px; top: 40px; width: 62px; height: 62px; border-radius: 50%; box-shadow: inset 16px -7px 0 0 #fdf1cf; }
+#yildizlar {
+  left: 0; top: 0; width: 3px; height: 3px; border-radius: 50%;
+  box-shadow: 520px 54px #fff, 600px 118px #cdd8f0, 655px 36px #cdd8f0, 742px 84px #fff, 806px 28px #cdd8f0,
+    874px 72px #fff, 560px 168px #cdd8f0, 700px 22px #fff, 1012px 118px #fff, 1068px 132px #cdd8f0, 1180px 136px #fff, 1244px 40px #cdd8f0;
+}
+#sahne.v5 #ay, #sahne.v5 #yildizlar, #sahne.v0 #yildizlar { display: block; }
+
+#tarih { position: absolute; left: 64px; top: 36px; font-size: 32px; line-height: 40px; text-shadow: 0 1px 6px rgba(0, 0, 0, .45); }
+#saat { position: absolute; right: 64px; top: 22px; font-size: 80px; line-height: 80px; font-weight: 800; text-shadow: 0 2px 10px rgba(0, 0, 0, .4); }
+
+/* Açık olan yayın */
+#acik { position: absolute; left: 64px; top: 122px; width: 1152px; height: 176px; }
+#logo { display: none; float: left; position: relative; width: 176px; height: 176px; margin-right: 36px; border-radius: 22px; background: var(--keten); box-shadow: 0 10px 30px rgba(0, 0, 0, .4); }
+.acikVar #logo { display: block; }
+#ad { padding-top: 24px; font-size: 84px; line-height: 84px; font-weight: 800; white-space: nowrap; text-shadow: 0 2px 12px rgba(0, 0, 0, .45); }
+#durum { margin-top: 8px; font-size: 30px; line-height: 40px; text-shadow: 0 1px 8px rgba(0, 0, 0, .6); }
+
+.logo { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-position: 50% 50%; background-repeat: no-repeat; background-size: contain; }
+#logo .logo { left: 18px; top: 18px; right: 18px; bottom: 18px; }
+.logo.yazili { padding-top: 6px; color: var(--kesan); font-size: 40px; line-height: 40px; font-weight: 800; text-align: center; }
+#logo .logo.yazili { padding-top: 32px; }
+
+/* Çalan yayında oynayan ses çubukları */
+.cubuklar { display: none; width: 38px; height: 26px; margin-right: 14px; vertical-align: -3px; }
+.cubuklar i { float: left; width: 6px; height: 26px; margin-right: 3px; background: var(--kuymak); transform-origin: 50% 100%; transform: scaleY(.3); }
+.oynuyor #durum .cubuklar, .oynuyor .calan .cubuklar { display: inline-block; }
+.oynuyor .cubuklar i { animation: cubuk .9s ease-in-out infinite alternate; }
+.cubuklar i:nth-child(2) { animation-duration: .65s !important; }
+.cubuklar i:nth-child(3) { animation-duration: 1.1s !important; }
+.cubuklar i:nth-child(4) { animation-duration: .75s !important; }
+@keyframes cubuk { to { transform: scaleY(1); } }
+
+/* Kanal kutuları */
+#liste { position: absolute; left: 64px; top: 330px; width: 1180px; }
+#liste li {
+  position: relative; float: left; width: 212px; height: 146px; margin-right: 23px;
+  border-radius: 16px; overflow: hidden;
+  background: #ded9c8; color: #14382a;
+  cursor: pointer; transition: transform .16s ease-out;
+}
+#liste li .logo { left: 26px; top: 14px; right: 26px; bottom: 56px; }
+#liste .isim { position: absolute; left: 0; right: 0; bottom: 0; height: 44px; font-size: 28px; line-height: 42px; font-weight: 800; text-align: center; background: #ded9c8; }
+#liste li.secili .isim { background: #fff; }
+#liste .cubuklar { width: 36px; height: 20px; margin-right: 8px; vertical-align: -2px; }
+#liste .cubuklar i { height: 20px; }
+#liste li.calan .isim, #liste li.calan.secili .isim { background: var(--kesan); color: var(--keten); }
+#liste li.secili { background: #fff; transform: scale(1.11); z-index: 2; box-shadow: 0 0 0 6px var(--kuymak), 0 14px 34px 6px rgba(0, 0, 0, .5); }
+
+/* Kâbe görüntüsü: küçükken sağda, tam ekranda her yerde */
+#ekran { display: none; position: absolute; right: 64px; top: 112px; width: 336px; height: 189px; background: #000; box-shadow: 0 0 0 4px var(--keten), 0 10px 30px rgba(0, 0, 0, .5); pointer-events: none; }
+#ekran video, #ekran iframe { position: absolute; left: 0; top: 0; width: 100%; height: 100%; border: 0; }
+.goruntulu.oynuyor #ekran { display: block; }
+.goruntulu.tamEkran #ekran { display: block; left: 0; top: 0; right: auto; width: 1280px; height: 720px; z-index: 5; box-shadow: none; }
+
+/* Namaz vakitleri: keşan dokuması günün geçen kısmı kadar dolar */
+#alt { position: absolute; left: 0; top: 508px; width: 1280px; height: 212px; background: var(--cay-koyu); background: rgba(9, 34, 24, .93); }
+#kalan { position: absolute; left: 64px; top: 12px; font-size: 36px; line-height: 42px; font-weight: 800; }
+#serit, #vakitler { position: absolute; left: 64px; width: 1152px; }
+#serit { top: 64px; height: 26px; border-radius: 4px; background: #1b4a36; overflow: hidden; }
+#gecen { width: 0; height: 100%; }
+#gecen, .dokuma {
+  background-image: repeating-linear-gradient(90deg,
+    #a51d33 0, #a51d33 14px, #1a1214 14px, #1a1214 20px, #f2ecdc 20px, #f2ecdc 22px,
+    #1a1214 22px, #1a1214 28px, #a51d33 28px, #a51d33 34px, #f2ecdc 34px, #f2ecdc 36px);
+}
+#vakitler { top: 98px; }
+#vakitler li { float: left; width: 192px; font-size: 26px; line-height: 30px; color: var(--keten-soluk); }
+#vakitler b { display: block; font-size: 38px; line-height: 38px; font-weight: 500; color: var(--keten); }
+#vakitler li.simdi, #vakitler li.simdi b { color: var(--kuymak); font-weight: 800; }
+
+/* Namaz arası */
+#ara { display: none; position: absolute; left: 0; top: 0; width: 1280px; height: 720px; z-index: 10; background: var(--kesan); }
+.arada #ara { display: block; }
+#ara img { position: absolute; right: 56px; bottom: 72px; width: 520px; height: 500px; }
+#ara .dokuma { position: absolute; left: 0; top: 0; width: 100%; height: 72px; }
+#ara .dokuma.son { top: auto; bottom: 0; }
+#araAd { position: absolute; left: 64px; width: 660px; top: 158px; font-size: 116px; line-height: 104px; font-weight: 800; }
+#araSure { position: absolute; left: 64px; top: 396px; font-size: 96px; line-height: 96px; }
+#araNot { position: absolute; left: 64px; width: 560px; top: 506px; font-size: 32px; line-height: 40px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .oynuyor .cubuklar i { animation: none; transform: scaleY(.8); }
+  #liste li { transition: none; }
+}
