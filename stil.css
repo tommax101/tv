@@ -97,16 +97,16 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 /* Namaz vakitleri: keşan dokuması günün geçen kısmı kadar dolar */
 #alt { position: absolute; left: 0; top: 508px; width: 1280px; height: 212px; background: var(--cay-koyu); background: rgba(9, 34, 24, .93); }
-#kalan { position: absolute; left: 64px; top: 12px; font-size: 36px; line-height: 42px; font-weight: 800; }
+#kalan { position: absolute; left: 64px; top: 6px; font-size: 36px; line-height: 42px; font-weight: 800; }
 #serit, #vakitler { position: absolute; left: 64px; width: 1152px; }
-#serit { top: 64px; height: 26px; border-radius: 4px; background: #1b4a36; overflow: hidden; }
+#serit { top: 52px; height: 24px; border-radius: 4px; background: #1b4a36; overflow: hidden; }
 #gecen { width: 0; height: 100%; }
 #gecen, .dokuma {
   background-image: repeating-linear-gradient(90deg,
     #a51d33 0, #a51d33 14px, #1a1214 14px, #1a1214 20px, #f2ecdc 20px, #f2ecdc 22px,
     #1a1214 22px, #1a1214 28px, #a51d33 28px, #a51d33 34px, #f2ecdc 34px, #f2ecdc 36px);
 }
-#vakitler { top: 98px; }
+#vakitler { top: 80px; }
 #vakitler li { float: left; width: 192px; font-size: 26px; line-height: 30px; color: var(--keten-soluk); }
 #vakitler b { display: block; font-size: 38px; line-height: 38px; font-weight: 500; color: var(--keten); }
 #vakitler li.simdi, #vakitler li.simdi b { color: var(--kuymak); font-weight: 800; }
